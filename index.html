@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Finance AI</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav>
+  <b>Finance AI</b>
+  <div>
+    <a href="#home">Home</a><a href="#risk">Risk Calculator</a><a href="#retire">Early Retirement</a>
+    <a href="#goals">Goal Planner</a><a href="#about">About Us</a>
+    <button id="userBtn" aria-label="Account"><i class="fa-regular fa-circle-user"></i></button>
+  </div>
+  <div id="menu" hidden>
+    <button data-act="profile">My Profile</button>
+    <button data-act="login">Sign In</button>
+    <button data-act="signup">Sign Up</button>
+    <button data-act="logout">Sign Out</button>
+  </div>
+</nav>
+
+<main>
+  <section id="home" class="orange">
+    <h1>Build a stronger future<br>with smarter money choices.</h1>
+    <p>Check your financial risk, get AI advice and plan your goals in one place.</p>
+    <a class="btn" href="#risk">FREE RISK CHECK →</a>
+    <div class="cards">
+      <a class="card" href="#risk"><h3>Risk Calculator</h3><p>See your risk level and what affects it.</p></a>
+      <a class="card" href="#retire"><h3>Early Retirement</h3><p>Find out when you could stop working.</p></a>
+      <a class="card" href="#goals"><h3>Goal Planner</h3><p>Turn a goal into a monthly saving plan.</p></a>
+    </div>
+  </section>
+
+  <section id="risk" class="white">
+    <h2>Risk Calculator</h2>
+    <form id="riskForm">
+      <label>Age <input name="age" type="number" min="18" max="69" required></label>
+      <label>Annual income (₹) <input name="Income" type="number" min="1000" required></label>
+      <label>Monthly expenses (₹) <input name="expenses" type="number" min="1" required></label>
+      <label>Current savings (₹) <input name="savings" type="number" min="0" required></label>
+      <label>Loan amount (₹) <input name="Loan Amount" type="number" min="0" required></label>
+      <label>Credit score <input name="Credit Score" type="number" min="600" max="800" required></label>
+      <label>Debt-to-income (%) <input name="Debt-to-Income Ratio" type="number" min="0" max="60" step="0.1" required></label>
+      <label>Previous defaults <input name="Previous Defaults" type="number" min="0" max="4" required></label>
+      <label>Years at current job <input name="Years at Current Job" type="number" min="0" max="19" required></label>
+      <label>Payment history <select name="Payment History"><option>Excellent</option><option>Good</option><option>Fair</option><option>Poor</option></select></label>
+      <label>Employment <select name="Employment Status"><option>Employed</option><option>Self-employed</option><option>Unemployed</option></select></label>
+      <button class="btn solid">Analyze risk</button>
+    </form>
+    <div id="riskResult" class="result"></div>
+    <div id="visuals" hidden>
+      <div class="card"><h3>Risk matrix</h3><div id="matrix"></div></div>
+      <div class="card"><h3>Model probability</h3><div id="probChart"></div></div>
+      <div class="card"><h3>Risk points by factor</h3><div id="factorChart"></div></div>
+      <div class="card"><h3>AI advice</h3><div id="advice"></div></div>
+    </div>
+    <button id="clear" class="link">Clear my saved data</button>
+  </section>
+
+  <section id="retire" class="orange">
+    <h2>Early Retirement</h2>
+    <form id="retireForm">
+      <label>Retire at age <input name="target" type="number" min="19" max="80" required></label>
+      <button class="btn">Calculate</button>
+    </form>
+    <div id="retireResult" class="result"></div>
+  </section>
+
+  <section id="goals" class="white">
+    <h2>Goal Planner</h2>
+    <form id="goalForm">
+      <label>Goal <input name="name" required></label>
+      <label>Cost in today's ₹ <input name="cost" type="number" min="1" required></label>
+      <label>Years to reach it <input name="years" type="number" min="1" max="40" required></label>
+      <label>Already saved for it <input name="saved" type="number" min="0" value="0" required></label>
+      <button class="btn solid">Plan goal</button>
+    </form>
+    <div id="goalResult" class="result"></div>
+  </section>
+
+  <section id="about" class="orange">
+    <div class="split">
+      <div>
+        <h2>About Us</h2>
+        <p>Finance AI helps you understand your financial position in plain language, then plan retirement and goals.</p>
+        <p>This is an educational demo, not financial advice.</p>
+        <p><i class="fa-solid fa-phone"></i> +91 98765 43210</p>
+        <p><i class="fa-solid fa-envelope"></i> financeai@example.com</p>
+        <div class="social">
+          <a href="https://facebook.com/yourpage" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>
+          <a href="https://instagram.com/yourpage" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="https://x.com/yourpage" target="_blank" rel="noopener" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+        </div>
+      </div>
+      <form id="feedbackForm" class="card">
+        <h3>Feedback</h3>
+        <input name="name" placeholder="Your name" required>
+        <input name="email" type="email" placeholder="Your email" required>
+        <textarea name="message" rows="4" placeholder="Your message" required></textarea>
+        <button class="btn solid">Send feedback</button>
+        <p id="feedbackNote"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<dialog id="authBox">
+  <form id="authForm">
+    <h3 id="authTitle"></h3>
+    <input name="name" placeholder="Name">
+    <input name="email" type="email" placeholder="Email" required>
+    <input name="password" type="password" placeholder="Password (8+ characters)" required>
+    <p id="authError"></p>
+    <button class="btn solid">Continue</button>
+    <button type="button" class="link close">Close</button>
+  </form>
+</dialog>
+<dialog id="profileBox">
+  <h3 id="profileName"></h3>
+  <div id="historyList"></div>
+  <button class="link close">Close</button>
+</dialog>
+
+<button id="chatToggle" class="btn solid">AI Advisor</button>
+<aside id="chat" hidden>
+  <div id="messages"><p class="bot">Hi! Ask me about your finances.</p></div>
+  <form id="chatForm"><input id="question" placeholder="Ask a question" required><button class="btn solid">Send</button></form>
+</aside>
+<script src="script.js"></script>
+<script src="account.js"></script>
+</body>
+</html>
