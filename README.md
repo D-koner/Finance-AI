@@ -41,7 +41,6 @@ Rupee income and loan amounts are converted to a loan-to-income ratio (limited t
 5. Make sure `financial_risk_assessment.csv` is in the folder.
 6. Train the model: `python train_model.py`
 7. Start the app: `python app.py`
-8. Open http://127.0.0.1:5000
 
 ## Privacy and disclaimer
 Details entered in the app are sent to the Gemini API to generate advice.
